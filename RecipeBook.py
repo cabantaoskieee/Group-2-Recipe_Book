@@ -13,6 +13,7 @@ st.write("Your personal collection of delicious recipes!")
 if "recipes" not in st.session_state:
     st.session_state.recipes = []
 
+# sidebar
 st.sidebar.title("➕ Add New Recipe")
 
 with st.sidebar.form("add_recipe"):
@@ -37,3 +38,19 @@ with st.sidebar.form("add_recipe"):
         "Instructions",
         placeholder="Enter cooking instructions..."
     )
+    
+    add_button = st.form_submit_button("Save Recipe")
+
+    if add_button:
+        if name.strip() and ingredients.strip() and instructions.strip():
+            new_recipe = {
+                "name": name.strip(),
+                "category": category,
+                "prep_time": prep_time,
+                "ingredients": ingredients.strip(),
+                "instructions": instructions.strip()
+            }
+            st.session_state.recipes.append(new_recipe)
+            st.success("Recipe saved!")
+        else:
+            st.error("Please complete all fields.")
