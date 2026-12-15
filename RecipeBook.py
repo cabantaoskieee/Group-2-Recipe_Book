@@ -12,6 +12,7 @@ st.write("Your personal collection of delicious recipes!")
 
 if "recipes" not in st.session_state:
     st.session_state.recipes = []
+    
 # sidebar
 st.sidebar.title("➕ Add New Recipe")
 
@@ -40,7 +41,6 @@ with st.sidebar.form("add_recipe"):
     )
     
     add_button = st.form_submit_button("Save Recipe")
-
     if add_button:
         if name.strip() and ingredients.strip() and instructions.strip():
             new_recipe = {
@@ -54,15 +54,18 @@ with st.sidebar.form("add_recipe"):
             st.success("Recipe saved!")
         else:
             st.error("Please complete all fields.")
-            
+# get recipes
 recipes = st.session_state.recipes
 
+# navi
 tab1, tab2 = st.tabs(["📖 Recipe Collection", "📊 Dashboard"])
 
+# search and display tab
 with tab1:
+    # search
     st.header("My Recipes")
     search = st.text_input(
-        "Search Recipe",
+        "Search Recipe 🔎",
         placeholder="Type a recipe name..."
     )
 
@@ -71,7 +74,7 @@ with tab1:
     for recipe in recipes:
         if search.lower() in recipe["name"].lower():
             filtered_recipes.append(recipe)
-            
+    # for display
     if filtered_recipes:
         for recipe in filtered_recipes:
             with st.container(border=True):
@@ -95,9 +98,9 @@ with tab1:
         else:
             st.info("Your recipe collection is empty.")
 
-
+# dashboard tab
 with tab2:
-    st.header("Recipe Dashboard")
+    st.header(" 📊Recipe Dashboard")
     total_recipes = len(recipes)
     category_list = []
     total_time = 0
@@ -141,4 +144,4 @@ st.divider()
     else:
         st.info("Add recipes to see your chart.")
     st.divider()
-    st.caption("Recipe Collection | Streamlit Finale Project")
+    st.caption("Recipe Collection | Streamlit Finale Project | Goup 2")
