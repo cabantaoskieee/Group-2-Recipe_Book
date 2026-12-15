@@ -54,3 +54,20 @@ with st.sidebar.form("add_recipe"):
             st.success("Recipe saved!")
         else:
             st.error("Please complete all fields.")
+            
+recipes = st.session_state.recipes
+
+tab1, tab2 = st.tabs(["📖 Recipe Collection", "📊 Dashboard"])
+
+with tab1:
+    st.header("My Recipes")
+    search = st.text_input(
+        "🔎 Search Recipe",
+        placeholder="Type a recipe name..."
+    )
+
+    filtered_recipes = []
+
+    for recipe in recipes:
+        if search.lower() in recipe["name"].lower():
+            filtered_recipes.append(recipe)
