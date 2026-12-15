@@ -62,7 +62,7 @@ tab1, tab2 = st.tabs(["📖 Recipe Collection", "📊 Dashboard"])
 with tab1:
     st.header("My Recipes")
     search = st.text_input(
-        "🔎 Search Recipe",
+        "Search Recipe",
         placeholder="Type a recipe name..."
     )
 
@@ -85,12 +85,29 @@ with tab1:
 
                 with st.expander("View Recipe Details"):
 
-                    st.write("### Ingredients")
+                    st.write("Ingredients")
                     st.write(recipe["ingredients"])
-                    st.write("### Instructions")
+                    st.write("Instructions")
                     st.write(recipe["instructions"])
     else:
         if search:
             st.warning("No recipe found.")
         else:
             st.info("Your recipe collection is empty.")
+
+
+with tab2:
+    st.header("Recipe Dashboard")
+    total_recipes = len(recipes)
+    category_list = []
+    total_time = 0
+    for recipe in recipes:
+        if recipe["category"] not in category_list:
+            category_list.append(recipe["category"])
+        total_time += recipe["prep_time"]
+    
+    total_categories = len(category_list)
+    if total_recipes > 0:
+        average_time = total_time / total_recipes
+    else:
+        average_time = 0            
