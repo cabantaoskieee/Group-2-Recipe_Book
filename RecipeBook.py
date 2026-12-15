@@ -12,7 +12,6 @@ st.write("Your personal collection of delicious recipes!")
 
 if "recipes" not in st.session_state:
     st.session_state.recipes = []
-
 # sidebar
 st.sidebar.title("➕ Add New Recipe")
 
@@ -29,6 +28,7 @@ with st.sidebar.form("add_recipe"):
         min_value=1,
         value=15
     )
+    
     ingredients = st.text_area(
         "Ingredients",
         placeholder="Enter ingredients here..."
@@ -111,3 +111,10 @@ with tab2:
         average_time = total_time / total_recipes
     else:
         average_time = 0            
+    col1, col2, col3 = st.columns(3)
+    col1.metric("Total Recipes", total_recipes)
+    col2.metric("Categories", total_categories)
+    col3.metric(
+        "Average Preparation Time",
+        str(round(average_time, 1)) + " min"
+    )
