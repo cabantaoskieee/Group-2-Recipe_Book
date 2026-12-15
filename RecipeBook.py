@@ -118,3 +118,27 @@ with tab2:
         "Average Preparation Time",
         str(round(average_time, 1)) + " min"
     )
+
+st.divider()
+    
+    st.subheader("📈 Recipes by Category")
+    if recipes:
+        category_counts = {}
+        for recipe in recipes:
+            category = recipe["category"]
+            if category in category_counts:
+                category_counts[category] += 1
+            else:
+                category_counts[category] = 1
+
+        chart_data = pd.DataFrame(
+            list(category_counts.items()),
+            columns=["Category", "Recipe Count"]
+        )
+
+        chart_data = chart_data.set_index("Category")
+        st.bar_chart(chart_data)
+    else:
+        st.info("Add recipes to see your chart.")
+    st.divider()
+    st.caption("Recipe Collection | Streamlit Finale Project")
