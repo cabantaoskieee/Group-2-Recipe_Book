@@ -71,3 +71,26 @@ with tab1:
     for recipe in recipes:
         if search.lower() in recipe["name"].lower():
             filtered_recipes.append(recipe)
+            
+    if filtered_recipes:
+        for recipe in filtered_recipes:
+            with st.container(border=True):
+                st.subheader("🍴 " + recipe["name"])
+                col1, col2 = st.columns(2)
+                col1.write("**Category:** " + recipe["category"])
+                col2.write(
+                    "**Preparation Time:** "
+                    + str(recipe["prep_time"]) + " minutes"
+                )
+
+                with st.expander("View Recipe Details"):
+
+                    st.write("### Ingredients")
+                    st.write(recipe["ingredients"])
+                    st.write("### Instructions")
+                    st.write(recipe["instructions"])
+    else:
+        if search:
+            st.warning("No recipe found.")
+        else:
+            st.info("Your recipe collection is empty.")
