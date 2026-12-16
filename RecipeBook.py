@@ -133,8 +133,8 @@ with tab2:
 
 st.divider()
     
-    st.subheader("📈 Recipes by Category")
-    if recipes:
+st.subheader("📈 Recipes by Category")
+if recipes:
         category_counts = {}
         for recipe in recipes:
             category = recipe["category"]
@@ -150,8 +150,8 @@ st.divider()
 
         chart_data = chart_data.set_index("Category")
         st.bar_chart(chart_data)
-    else:
+else:
         st.info("Add recipes to see your chart.")
         
-    st.divider()
-    st.caption("Recipe Book | Streamlit Finale Project | Goup_2 | IT5_1947")
+st.divider()
+st.caption("Recipe Book | Streamlit Finale Project | Goup_2 | IT5_1947")
