@@ -53,11 +53,12 @@ with st.sidebar.form("add_recipe"):
             
             st.session_state.recipes.append(new_recipe)
             st.success("Recipe saved!")
+            st.snow()
             
         else:
             st.error("Please complete all fields.")
             
-# get recipes
+# get recipe easier 
 recipes = st.session_state.recipes
 
 # navi
