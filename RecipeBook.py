@@ -58,7 +58,7 @@ with st.sidebar.form("add_recipe"):
         else:
             st.error("Please complete all fields.")
             
-# get recipe easier 
+# access recipe easier 
 recipes = st.session_state.recipes
 
 # navi
