@@ -50,10 +50,13 @@ with st.sidebar.form("add_recipe"):
                 "ingredients": ingredients.strip(),
                 "instructions": instructions.strip()
             }
+            
             st.session_state.recipes.append(new_recipe)
             st.success("Recipe saved!")
+            
         else:
             st.error("Please complete all fields.")
+            
 # get recipes
 recipes = st.session_state.recipes
 
@@ -74,11 +77,13 @@ with tab1:
     for recipe in recipes:
         if search.lower() in recipe["name"].lower():
             filtered_recipes.append(recipe)
+            
     # for display
     if filtered_recipes:
         for recipe in filtered_recipes:
             with st.container(border=True):
                 st.subheader("🍴 " + recipe["name"])
+                
                 col1, col2 = st.columns(2)
                 col1.write("**Category:** " + recipe["category"])
                 col2.write(
@@ -92,6 +97,7 @@ with tab1:
                     st.write(recipe["ingredients"])
                     st.write("Instructions")
                     st.write(recipe["instructions"])
+                    
     else:
         if search:
             st.warning("No recipe found.")
@@ -104,16 +110,19 @@ with tab2:
     total_recipes = len(recipes)
     category_list = []
     total_time = 0
+    
     for recipe in recipes:
         if recipe["category"] not in category_list:
             category_list.append(recipe["category"])
         total_time += recipe["prep_time"]
     
     total_categories = len(category_list)
+    
     if total_recipes > 0:
         average_time = total_time / total_recipes
     else:
-        average_time = 0            
+        average_time = 0  
+        
     col1, col2, col3 = st.columns(3)
     col1.metric("Total Recipes", total_recipes)
     col2.metric("Categories", total_categories)
@@ -143,5 +152,6 @@ st.divider()
         st.bar_chart(chart_data)
     else:
         st.info("Add recipes to see your chart.")
+        
     st.divider()
-    st.caption("Recipe Collection | Streamlit Finale Project | Goup 2")
+    st.caption("Recipe Book | Streamlit Finale Project | Goup_2 | IT5_1947")
